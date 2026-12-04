@@ -1,0 +1,130 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: .5rem clamp(.65rem, 1.6vw, 1.125rem);
+  border: 1px solid var(--frame-line);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  color: var(--text);
+  font-size: var(--type-label);
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: #242429; }
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--frame-line);
+  text-underline-offset: .3em;
+  font-size: var(--type-label);
+}
+.text-link:hover { color: var(--red-light); text-decoration-color: currentColor; }
+
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+  padding-block: clamp(1.75rem, 4vw, 3.5rem) clamp(1.75rem, 4vw, 3.25rem);
+}
+.hero h1 span { display: block; color: var(--red-light); }
+.hero p { max-width: 48ch; font-size: clamp(1rem, .95rem + .3vw, 1.1875rem); }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-1) var(--space-4); }
+
+.showcase { padding-block-end: var(--section-gap); }
+.shot-stage {
+  display: grid;
+  aspect-ratio: 6400 / 2944;
+  background: var(--panel-deep);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+.app-screenshot { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.shot-fallback { display: grid; place-content: center; gap: .25rem; padding: var(--space-2); text-align: center; }
+.app-screenshot:not([hidden]) + .shot-fallback { display: none; }
+.workflow-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.workflow-list li { position: relative; display: grid; align-content: start; justify-items: start; gap: var(--space-2); }
+.workflow-icon {
+  display: block;
+  width: 2.875rem;
+  height: 2.875rem;
+  padding: .65rem;
+  border: 1px solid var(--frame-line);
+  border-radius: var(--radius-control);
+  background: var(--band);
+  stroke: var(--red-light);
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.workflow-list p { max-width: 29ch; }
+
+.split-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--grid-gap);
+}
+.split-grid > :first-child { grid-column: span 5; }
+.split-grid > :last-child { grid-column: 7 / -1; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  padding-block: var(--space-2);
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "";
+  flex: 0 0 .48rem;
+  height: .48rem;
+  margin-inline-end: .2rem;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.faq details[open] summary::after { transform: rotate(225deg); }
+.faq details p { padding: 0 var(--space-4) var(--space-3) 0; }
+
+.closing { border-block: 1px solid var(--line); background: var(--band); }
+.closing-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding-block: clamp(2rem, 5vw, 4rem); }
+.closing h2 { font-size: clamp(1.625rem, 3vw, 2.75rem); }
+@media (max-width: 63.99rem) {
+  .split-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .split-grid > :first-child { grid-column: span 3; }
+  .split-grid > :last-child { grid-column: 5 / -1; }
+}
+
+@media (max-width: 47.99rem) {
+  .split-grid, .workflow-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .split-grid > :first-child, .split-grid > :last-child, .workflow-list li { grid-column: 1 / -1; }
+  .workflow-list { row-gap: 0; }
+  .workflow-list li { grid-template-columns: 2.875rem minmax(0, 1fr); align-items: start; padding-bottom: var(--space-4); }
+  .workflow-list li:last-child { padding-bottom: 0; }
+  .workflow-icon { grid-row: span 2; z-index: 1; }
+  .workflow-list li :is(h3, p) { grid-column: 2; }
+  .workflow-list p { max-width: none; }
+}
+

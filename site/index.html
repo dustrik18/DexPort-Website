@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>DexPort — YouTube Shorts publishing for Windows</title>
+    <meta name="description" content="DexPort is a Windows desktop app for preparing, scheduling and uploading YouTube Shorts.">
+    <meta name="theme-color" content="#0b0b0d">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DexPort">
+    <meta property="og:title" content="DexPort | Your content, on autopilot!">
+    <meta property="og:description" content="Prepare, schedule and upload YouTube Shorts with DexPort for Windows.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="DexPort | Your content, on autopilot!">
+    <meta name="twitter:description" content="Prepare, schedule and upload YouTube Shorts with DexPort for Windows.">
+    <link rel="icon" type="image/png" sizes="32x32" href="./src/media/icon-32.png">
+    <link rel="preload" as="image" href="./src/media/wordmark-768.png" imagesrcset="./src/media/wordmark-384.png 384w, ./src/media/wordmark-768.png 768w" imagesizes="(max-width: 49rem) 82vw, 640px" fetchpriority="high">
+    <link rel="stylesheet" href="./src/styles/main.css">
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main" tabindex="-1">
+      <div class="hero-area">
+        <svg class="hero-trails" viewBox="0 0 1600 800" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="trail-ink" gradientUnits="userSpaceOnUse" x1="0" y1="600" x2="1600" y2="210">
+              <stop stop-color="#822432"/><stop offset=".17" stop-color="#ef3d43" stop-opacity=".62"/>
+              <stop offset=".35" stop-color="#aa2736" stop-opacity="0"/><stop offset=".65" stop-color="#aa2736" stop-opacity="0"/>
+              <stop offset=".86" stop-color="#dd3541" stop-opacity=".55"/><stop offset="1" stop-color="#752632"/>
+            </linearGradient>
+          </defs>
+          <g stroke="url(#trail-ink)">
+            <path d="M-80 684C180 688 235 516 502 500S1100 535 1300 331S1560 185 1700 156"/>
+            <path opacity=".28" stroke-width=".65" d="M-80 700C180 704 246 522 502 505S1104 543 1310 341S1560 198 1700 170"/>
+          </g>
+          <circle class="trail-light" r="1.6" fill="#fa737a"/>
+        </svg>
+        <section class="shell hero-composition" aria-labelledby="hero-title">
+          <div class="hero">
+            <div class="hero-brand">
+              <span class="brand-streaks" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="brand-crop"><span class="brand-window"><img class="hero-wordmark" src="./src/media/wordmark-768.png" srcset="./src/media/wordmark-384.png 384w, ./src/media/wordmark-768.png 768w" sizes="(max-width: 49rem) 82vw, 640px" width="768" height="209" alt="DexPort" fetchpriority="high"></span></span>
+            </div>
+            <h1 id="hero-title">Your content, <span>on autopilot!</span></h1>
+            <p>Prepare, schedule and upload YouTube Shorts in one desktop app.</p>
+            <div class="hero-actions">
+              <a class="button explore-cta" href="#showcase"><span>Explore the app</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10h12m-5-5 5 5-5 5"/></svg></a>
+            </div>
+          </div>
+          <a class="hero-scroll" href="#showcase" aria-label="Scroll to the Overview">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-5-5 5 5 5-5"/></svg>
+          </a>
+        </section>
+      </div>
+
+      <div id="showcase" tabindex="-1" class="showcase-list"><!-- dexport-showcases --></div>
+
+      <section class="section" id="workflow" aria-labelledby="workflow-title">
+        <div class="shell workflow-composition">
+          <div class="section-heading workflow-intro">
+            <h2 id="workflow-title" data-motion-scene>From raw clips.<br> To published content.</h2>
+            <p data-motion-scene>Prepare the clip, choose when it goes out, and publish it through DexPort.</p>
+            <svg class="journey" data-motion-scene viewBox="0 0 330 98" role="img" aria-labelledby="journey-title">
+              <title id="journey-title">Workflow illustration: an MP4 gains metadata, moves into a scheduled slot, then reaches publication.</title>
+              <path class="journey-track" d="M36 51H291"/>
+              <path class="journey-rail" d="M36 51H291" pathLength="1"/>
+              <g class="journey-slot" transform="translate(157 30)"><rect width="38" height="42" rx="5"/><path d="M0 12h38m-29-17v9m20-9v9"/></g>
+              <circle class="journey-end" cx="291" cy="51" r="19"/>
+              <g class="journey-origin" transform="translate(36 51)"><g id="journey-clip">
+                <rect x="-22" y="-17" width="44" height="34" rx="4"/>
+                <text y="-1" text-anchor="middle">MP4</text>
+                <path class="journey-meta" d="M-12 6H12m-24 4H4"/>
+              </g>
+              </g>
+              <use class="journey-file" href="#journey-clip"/>
+              <path class="journey-check" d="m282 51 6 6 12-13"/>
+            </svg>
+          </div>
+          <ol class="workflow-list" role="list">
+            <li data-motion-scene>
+              <svg class="workflow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z M10 9l5 3-5 3z"/></svg>
+              <svg class="workflow-connector" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path class="rail-horizontal" d="M0 50H100" vector-effect="non-scaling-stroke"/>
+                <path class="rail-vertical" d="M50 0V100" vector-effect="non-scaling-stroke"/>
+                <path class="rail-horizontal rail-accent" d="M0 50H100" pathLength="1" vector-effect="non-scaling-stroke"/>
+                <path class="rail-vertical rail-accent" d="M50 0V100" pathLength="1" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <h3>Prepare</h3>
+              <p>Bring your clips into the desktop workflow and prepare them for upload.</p>
+            </li>
+            <li data-motion-scene>
+              <svg class="workflow-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 4v4m8-4v4m-6 7h4"/></svg>
+              <svg class="workflow-connector" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path class="rail-horizontal" d="M0 50H100" vector-effect="non-scaling-stroke"/>
+                <path class="rail-vertical" d="M50 0V100" vector-effect="non-scaling-stroke"/>
+                <path class="rail-horizontal rail-accent" d="M0 50H100" pathLength="1" vector-effect="non-scaling-stroke"/>
+                <path class="rail-vertical rail-accent" d="M50 0V100" pathLength="1" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <h3>Schedule</h3>
+              <p>Choose when the Shorts in your queue should go live.</p>
+            </li>
+            <li data-motion-scene>
+              <svg class="workflow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M5 15v5h14v-5"/></svg>
+              <h3>Publish</h3>
+              <p>Upload your Shorts to YouTube through DexPort.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section shell split-grid faq" id="faq" aria-labelledby="faq-title">
+        <div class="section-heading"><h2 id="faq-title" data-motion-scene>Frequently asked questions</h2></div>
+        <div class="faq-list">
+          <details data-motion-scene open>
+            <summary>What is DexPort for?</summary>
+            <p>Preparing, scheduling and uploading YouTube Shorts from a Windows desktop app.</p>
+          </details>
+          <details data-motion-scene>
+            <summary>Which platform is DexPort built for?</summary>
+            <p>Windows.</p>
+          </details>
+          <details data-motion-scene>
+            <summary>What can I see in the product preview?</summary>
+            <p>The Overview and Upload Queue screens.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="shell closing-inner">
+          <div class="closing-copy" data-motion-scene>
+            <h2 id="closing-title">Your next upload<br> starts here.</h2>
+            <a class="button explore-cta" href="#showcase"><span>Explore the app</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10h12m-5-5 5 5-5 5"/></svg></a>
+          </div>
+          <img class="closing-mark" data-motion-scene src="./src/media/icon-128.png" width="128" height="128" alt="" loading="lazy">
+          <p class="closing-motto" data-motion-scene>Your content, on autopilot!</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

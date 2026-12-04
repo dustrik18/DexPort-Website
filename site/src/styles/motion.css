@@ -1,0 +1,102 @@
+:root {
+  --motion-press: 90ms;
+  --motion-beat: 60ms;
+  --ease-enter: cubic-bezier(.19, 1, .22, 1);
+  --ease-state: cubic-bezier(.2, 0, 0, 1);
+  --ease-settle: cubic-bezier(.22, 1, .36, 1);
+  --depth-product: 1100px;
+}
+
+.workflow-connector {
+  position: absolute;
+  inset: 1.4375rem auto auto 2.875rem;
+  width: calc(100% + var(--grid-gap) - 2.875rem);
+  height: 1px;
+  overflow: visible;
+  color: var(--frame-line);
+  pointer-events: none;
+}
+.workflow-connector path { fill: none; stroke: currentColor; stroke-width: 1px; }
+.workflow-connector .rail-vertical { display: none; }
+.workflow-connector .rail-accent { opacity: 0; color: var(--red-light); stroke-dasharray: 1; }
+@media (max-width: 47.99rem) {
+  .workflow-connector { inset: 2.875rem auto 0 1.4375rem; width: 1px; height: calc(100% - 2.875rem); }
+  .workflow-connector .rail-horizontal { display: none; }
+  .workflow-connector .rail-vertical { display: initial; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-opening] .brand-streaks i { animation: streak-in 590ms var(--ease-state) var(--beat, 0ms) both; }
+  [data-opening] .brand-window { animation: window-in 830ms var(--ease-settle) 235ms backwards; }
+  [data-opening] .hero-wordmark { animation: ink-in 830ms var(--ease-settle) 235ms backwards; }
+  [data-opening] .hero h1 { animation: title-in 720ms var(--ease-settle) 660ms backwards; }
+  [data-opening] .hero p { animation: copy-in 550ms var(--ease-settle) 970ms backwards; }
+  [data-opening] .hero-actions:not(:focus-within) { animation: cta-in 500ms var(--ease-settle) 1180ms backwards; }
+  [data-opening] .hero-scroll:not(:focus-visible) { animation: cue-in 420ms var(--ease-settle) 1510ms backwards; }
+
+  [data-product-reveal][data-scene-playing] { animation: product-in 950ms var(--ease-settle); }
+  .showcase-heading[data-scene-playing] h2:not(:focus) span { animation: heading-in 620ms var(--ease-enter); }
+  .showcase-heading[data-scene-playing] > p:last-child { animation: copy-in 460ms var(--ease-settle) 180ms backwards; }
+  :is(#workflow-title, #faq-title)[data-scene-playing],
+  .closing-copy[data-scene-playing] h2 { animation: title-in 520ms var(--ease-settle); }
+  .workflow-intro p[data-scene-playing], .closing-motto[data-scene-playing] { animation: copy-in 400ms var(--ease-settle); }
+  .workflow-list li[data-scene-playing] :is(h3, p) {
+    animation: copy-in 400ms var(--ease-settle) calc(var(--step, 0) * var(--motion-beat)) backwards;
+  }
+  .workflow-list li[data-scene-playing] p { animation-delay: calc((1 + var(--step, 0)) * var(--motion-beat)); }
+  .faq details[data-scene-playing] summary:not(:focus),
+  .closing-copy[data-scene-playing] .button:not(:focus) { animation: cta-in 360ms var(--ease-settle) var(--beat, 100ms) backwards; }
+  .faq details:nth-child(odd) { --beat: 30ms; }
+  [data-scene-playing] .rail-accent { animation: rail-in 320ms var(--ease-state); }
+  li[data-scene-playing] .rail-accent { animation-delay: calc(var(--step, 0) * var(--motion-beat)); }
+}
+
+@media (min-width: 56rem) and (prefers-reduced-motion: no-preference) {
+  @supports (offset-path: path("M0 0 L1 1")) {
+    [data-opening] .trail-light {
+      animation: trail-pass 800ms ease-in-out 480ms;
+      offset-path: path("M-80 684C180 688 235 516 502 500");
+    }
+  }
+}
+@keyframes trail-pass {
+  from { offset-distance: 16%; opacity: 0; }
+  45% { opacity: .72; }
+  to { offset-distance: 76%; opacity: 0; }
+}
+
+@keyframes streak-in {
+  0% { opacity: 0; transform: translateX(-90%) scaleX(.25); }
+  40% { opacity: .84; }
+  100% { opacity: 0; transform: translateX(0) scaleX(1); }
+}
+@keyframes window-in { from { transform: translateX(-100%); } }
+@keyframes ink-in { from { transform: translateX(100%); } }
+@keyframes heading-in { from { transform: translateY(60%); opacity: .25; } }
+@keyframes title-in {
+  from { opacity: .08; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes copy-in {
+  from { opacity: .2; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cta-in {
+  from { opacity: .5; transform: translateY(9px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cue-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes product-in {
+  from {
+    transform: perspective(var(--depth-product)) translateY(14px) rotateX(3deg) rotateY(var(--product-yaw, 2deg)) scale(.985);
+  }
+  to { transform: none; }
+}
+@keyframes rail-in {
+  0% { opacity: 1; stroke-dashoffset: 1; }
+  72% { opacity: 1; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dashoffset: 0; }
+}

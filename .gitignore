@@ -1,0 +1,16 @@
+/.dexport-local-preview/
+/assets/
+/.env
+/.env.*
+/*.zip
+/dexport-fixture-*/
+*.local
+.wrangler/
+*.pem
+*.key
+client_secret*.json
+credentials.json
+token.json
+.dev.vars
+.dev.vars.*
+/dexport-browser-*/

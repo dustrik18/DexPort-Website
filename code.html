@@ -1,0 +1,402 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DexPort — Cinematic Product Showcase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dexport-red': '#FF0000',
+        'dexport-brand': '#E50000',
+        'charcoal-rail': '#303033',
+        'ink-muted': '#78767A',
+        'light-primary': '#B60100',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E50000',
+        'light-on-primary-container': '#FFF6F4',
+        'light-secondary': '#303033',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAE7EB',
+        'light-on-secondary-container': '#1B1B1E',
+        'light-background': '#FCF8FC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FCF8FC',
+        'light-surface-dim': '#DCD9DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F2F7',
+        'light-surface-container': '#F0EDF1',
+        'light-surface-container-high': '#EAE7EB',
+        'light-surface-container-highest': '#E4E1E6',
+        'light-on-surface': '#1B1B1E',
+        'light-on-surface-variant': '#47464A',
+        'light-outline': '#78767A',
+        'light-outline-variant': '#DCD9DD',
+        'light-inverse-surface': '#1B1B1E',
+        'light-inverse-on-surface': '#F3F0F4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#E50000',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-container': '#B60100',
+        'dark-on-primary-container': '#FFF6F4',
+        'dark-secondary': '#E4E1E6',
+        'dark-on-secondary': '#1B1B1E',
+        'dark-secondary-container': '#2A2A2D',
+        'dark-on-secondary-container': '#E4E1E6',
+        'dark-background': '#0E0E11',
+        'dark-on-background': '#E4E1E6',
+        'dark-surface': '#131316',
+        'dark-surface-dim': '#0E0E11',
+        'dark-surface-bright': '#353438',
+        'dark-surface-container-lowest': '#0E0E11',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F1F22',
+        'dark-surface-container-high': '#2A2A2D',
+        'dark-surface-container-highest': '#353438',
+        'dark-on-surface': '#E4E1E6',
+        'dark-on-surface-variant': '#ADAAAE',
+        'dark-outline': '#78767A',
+        'dark-outline-variant': '#303033',
+        'dark-inverse-surface': '#F3F0F4',
+        'dark-inverse-on-surface': '#1B1B1E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Navigation Bar -->
+    <header class="border-b border-dark-outline-variant bg-dark-background">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="flex items-center gap-gutter-sm">
+          <div class="h-10 flex items-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC-zcQWBXe6Mg2Z8wClAO7pf8BmnIWuB0ZvmXfKx_vIMLvDxPZKd_sB1Eh9mNbWoQcA_NiPYQfTlwUFmVSHkNlwKm78HKbOfkaoOnj3G0Cs_XzDZcbgsfZ3c3VrPMWO5oXMDrhnZv5Bi0ltZJwWW87pa3l6rmCMTbvTgAS1RJzUcDtfjHqcvrLzWZj64dRVSxOH_5ayhD2KI7uiv6JxNToW333x9KJ0UMt7jtrLd544oTFCrEQLyNnme6g" alt="DexPort logo" class="h-8 w-auto object-contain">
+          </div>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#showcase" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Showcase</span>
+          </a>
+          <a href="#workflow" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Workflow</span>
+          </a>
+          <a href="#requirements" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">System</span>
+          </a>
+          <a href="#faq" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">FAQ</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#github" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">GitHub</span>
+          </a>
+          <a href="#download" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Download</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Cinematic Hero Section -->
+      <section class="max-w-[1200px] mx-auto px-page-margin pt-section-lg pb-section-md flex flex-col items-center text-center gap-gutter-lg">
+        <div class="w-12 h-12 rounded-md overflow-hidden border border-dark-outline-variant bg-dark-surface-container-low p-2 flex items-center justify-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbaUwFwTXV-Xw2vngc4pudlxsjY8oguHwmOyOAO5M10i_zHDmzS9H94fNo7AX8bA73q3TKwD8rQfqRrS2Iw8F3nALYbDd_MV7nlHZWPV0pCQ_KYATH6MEZoDhYc1Ny-z7YJZzZ__aidO6b7y2BgDwEfZBcZL4z9mWKTCFKqwKlTzfXxHppE3InbfrcqCRHiGJv-FhHlfNJPx_-_lEJEHKps8fP9VEEC4Vyn9P8kECrHfjU5ZJrOYwzNLx8" alt="DexPort icon" class="w-full h-full object-contain">
+        </div>
+
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-dark-on-surface max-w-3xl text-balance">
+          Your content, on autopilot!
+        </h1>
+
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant max-w-2xl text-pretty">
+          Native Windows software that prepares vertical video clips, manages your publishing calendar, and uploads YouTube Shorts automatically.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Download for Windows</span>
+          </button>
+
+          <a href="#github" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">View on GitHub</span>
+          </a>
+        </div>
+
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+          v1.4.2 · Windows 10 / 11 (64-bit) · Open-source desktop client
+        </span>
+      </section>
+
+      <!-- Cinematic Full-Width Application Showcase -->
+      <section id="showcase" class="max-w-[1200px] mx-auto px-page-margin pb-section-lg">
+        <div class="rounded-lg border border-dark-outline bg-dark-surface-container p-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrClCgzXkYxB7uzek2BmKTJyNYjcVnnXtIBq2P5-MBlhps21XlMSKTVEwyzvJ0pMYrrZOHd72vDD22SQJT9A4dZXkIJJTLSQNPVEXmfQB7uu4FtKHJfZY58KXhBKyreZzTfAF4QsiSZ1VwAhEg8aDFjK5X1UWFo2UQMY6GlvAKzw4I0wwv3Ad7xg-gIvubEpnkLPCO0DXCXE7Aal9D5N22e1aSDLi2bUeP2-7jL26ZWx4A6t6ipORsd7wa6a" alt="DexPort desktop application Overview dashboard" class="w-full h-auto rounded-md">
+        </div>
+      </section>
+
+      <!-- Automated Workflow Strip -->
+      <section id="workflow" class="border-t border-b border-dark-outline-variant bg-dark-surface-container-low py-section-lg">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2 h-2 rounded-sm bg-dark-primary inline-block"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant uppercase tracking-wider">Three-Stage Pipeline</span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">
+              Built to remove manual YouTube Studio uploads.
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full p-gutter-lg rounded-md border border-dark-outline-variant bg-dark-surface flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-title-lg text-dark-primary" aria-hidden="true">movie_edit</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Stage 1</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Automated Preparation</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Watches your export folder, checks 9:16 framing and length, and attaches reusable title and tag templates.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full p-gutter-lg rounded-md border border-dark-outline-variant bg-dark-surface flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-title-lg text-dark-primary" aria-hidden="true">schedule</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Stage 2</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Queue Scheduling</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Maps queued Shorts onto recurring time slots so your channel maintains a predictable publishing cadence.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full p-gutter-lg rounded-md border border-dark-outline-variant bg-dark-surface flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-title-lg text-dark-primary" aria-hidden="true">publish</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Stage 3</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Direct Uploading</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Transfers video files straight from Windows to YouTube with resumable upload recovery and local status logs.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Capabilities & Secondary Screenshot -->
+      <section id="capabilities" class="py-section-lg">
+        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7">
+            <div class="rounded-lg border border-dark-outline bg-dark-surface-container p-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCiph36hZMA3lqG5jUrzLncRkpgHBFmUT-O86J81Q3AlN2wJ2wHTt2lG_DbEGmsdr-_YP5KhI17MeZ6MbnzUt7x9XFnqOFq9ZxSdMeldq-HQxGPW3_FFjTdztqAH8RVRhizU_IuxVcdW9J12P_Kbk1AamCpYA_llsEJpyleojbyNzLNpJ0bvXqVI5Y2wFz1o0QTIghpFhShCL8xSvZYUCsm0moBSzdb5Oya2ME4apUvfuMP6YFPV8bddKED" alt="DexPort Upload Queue and batch metadata review screen" class="w-full h-auto rounded-md">
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance">
+              Designed for focused desktop control.
+            </h2>
+            <div class="divide-y divide-dark-outline-variant border-t border-b border-dark-outline-variant">
+              <div class="py-gutter-md flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Zero browser tab overhead</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Queue dozens of Shorts at once without repeating YouTube Studio forms.</p>
+              </div>
+              <div class="py-gutter-md flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Local-first credentials</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">OAuth tokens and upload history remain encrypted on your own Windows drive.</p>
+              </div>
+              <div class="py-gutter-md flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Predictable schedule rules</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Set exact publish windows, visibility states, and automatic post-upload file archiving.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- System Requirements & Getting Started -->
+      <section id="requirements" class="border-t border-dark-outline-variant bg-dark-surface-container-low py-section-lg">
+        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface">
+              Windows compatibility
+            </h2>
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-md border border-dark-outline-variant bg-dark-surface">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-dark-outline-variant bg-dark-surface-container">
+                    <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase tracking-wider">Spec</span></th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase tracking-wider">Requirement</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-dark-outline-variant">
+                  <tr>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">OS</span></td>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">Windows 10 (19041+) / Windows 11 x64</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Architecture</span></td>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">64-bit (x86_64)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">Disk Space</span></td>
+                    <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">250 MB minimum</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="download" class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface">
+              Getting started
+            </h2>
+            <div class="p-gutter-lg rounded-md border border-dark-outline-variant bg-dark-surface flex flex-col gap-gutter-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+                Download the latest signed Windows installer, connect your YouTube account, and select the local folder containing your exported Shorts.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <a href="#download" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Download DexPort Setup (.exe)</span>
+                </a>
+                <a href="#github" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Release Notes</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="py-section-lg">
+        <div class="max-w-[800px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-center">
+            Frequently asked questions
+          </h2>
+
+          <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="divide-y divide-dark-outline-variant border-t border-b border-dark-outline-variant">
+            <details class="group py-gutter-md" open>
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">How does DexPort prepare Shorts before uploading?</span>
+                <span class="material-symbols-outlined text-title-lg text-dark-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-sm pr-gutter-xl">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">It validates vertical 9:16 resolution, checks clip duration, and applies your pre-configured title, description, and tag templates before queuing.</p>
+              </div>
+            </details>
+            <details class="group py-gutter-md">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Is macOS or Linux supported?</span>
+                <span class="material-symbols-outlined text-title-lg text-dark-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-sm pr-gutter-xl">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Currently DexPort is built exclusively for Windows 10 and Windows 11 (64-bit).</p>
+              </div>
+            </details>
+            <details class="group py-gutter-md">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Is the source code available on GitHub?</span>
+                <span class="material-symbols-outlined text-title-lg text-dark-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-sm pr-gutter-xl">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Yes. You can inspect the repository, verify build checksums, and file issues directly on GitHub.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Minimal Professional Footer -->
+    <footer class="border-t border-dark-outline-variant bg-dark-background py-gutter-xl">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">DexPort — Your content, on autopilot!</span>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#download" class="font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface"><span data-design-text-token="label-sm">Download</span></a>
+          <a href="#github" class="font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface"><span data-design-text-token="label-sm">GitHub</span></a>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">win32-x64</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,35 @@
+:root {
+  color-scheme: dark;
+  --canvas: #101013;
+  --band: #151518;
+  --panel: #19191d;
+  --panel-deep: #0b0b0e;
+  --line: #303035;
+  --frame-line: #49434a;
+  --text: #f5f2f3;
+  --muted: #b9b6be;
+  --red: #d90d17;
+  --red-hover: #b90913;
+  --red-light: #ff746e;
+  --focus: #ffada7;
+
+  --font-sans: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --type-hero: clamp(2.625rem, 1.8rem + 4.5vw, 6.5rem);
+  --type-section: clamp(1.875rem, 1.45rem + 1.7vw, 3.5rem);
+  --type-subtitle: clamp(1.25rem, 1.05rem + .55vw, 1.625rem);
+  --type-body: 1rem;
+  --type-label: .875rem;
+
+  --measure: 84rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --page: min(calc(100% - 2 * var(--gutter)), var(--measure));
+  --section-gap: clamp(3rem, 7vw, 6rem);
+  --grid-gap: clamp(1rem, 3vw, 2.5rem);
+  --space-1: .5rem;
+  --space-2: .75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --radius-control: .5rem;
+  --radius-frame: .875rem;
+}

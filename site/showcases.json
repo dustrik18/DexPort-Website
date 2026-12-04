@@ -1,0 +1,64 @@
+[
+  {
+    "id": "overview",
+    "label": "Overview",
+    "headline": "Your publishing command centre.",
+    "description": "Bring in MP4 clips and see clip preparation and upcoming releases at a glance.",
+    "filename": "DexPort_Overview_4x.png",
+    "alt": "DexPort Overview showing clip preparation and scheduled releases",
+    "alignment": "left",
+    "animation": "lift",
+    "focalSha256": "eaf67b9a1b2f9c2afb7dd181fcd247748d2700b3e8b7ecbee5285c7aab9b2141",
+    "focalRegions": [
+      [
+        0.172,
+        0.006,
+        0.246,
+        0.253
+      ],
+      [
+        0.582,
+        0.286,
+        0.4,
+        0.352
+      ]
+    ],
+    "order": 10,
+    "enabled": true,
+    "visibility": "private"
+  },
+  {
+    "id": "upload-queue",
+    "label": "Upload Queue",
+    "headline": "Every clip. One queue.",
+    "description": "See clips, approval status and scheduled release times together in Upload Queue.",
+    "filename": "DexPort_Upload_Queue_4x.png",
+    "alt": "DexPort Upload Queue showing clips, approval status and schedules",
+    "alignment": "right",
+    "animation": "sweep",
+    "focalSha256": "f03d626dd1bdeb9574c1dca8ce5a0be3441bd30cbea4f2ea3da809b7b638c913",
+    "focalRegions": [
+      [
+        0.285,
+        0.42,
+        0.35,
+        0.13
+      ],
+      [
+        0.74,
+        0.61,
+        0.07,
+        0.06
+      ],
+      [
+        0.637,
+        0.77,
+        0.098,
+        0.08
+      ]
+    ],
+    "order": 20,
+    "enabled": true,
+    "visibility": "private"
+  }
+]

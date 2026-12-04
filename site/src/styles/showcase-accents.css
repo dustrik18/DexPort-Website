@@ -1,0 +1,36 @@
+.shot-accent { display: none; }
+
+@media (min-width: 56rem) and (prefers-reduced-motion: no-preference) {
+  .shot-stage[data-scene-playing]:where(:has(.app-screenshot:not([hidden]))) .shot-accent {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    background-repeat: no-repeat;
+    border-radius: 3px;
+    outline: 1px solid rgb(255 136 126 / 65%);
+    animation: feature-lift 740ms var(--ease-settle) 220ms;
+  }
+  .showcase-lift .shot-stage[data-scene-playing] .shot-accent:last-child { animation-delay: 840ms; }
+  .showcase-sweep .shot-stage[data-scene-playing] .shot-accent {
+    --lift-x: 4px;
+    --lift-y: 0px;
+    animation-duration: 550ms;
+    animation-delay: var(--accent-delay, 250ms);
+  }
+  .showcase-sweep .shot-stage .shot-accent:nth-last-child(2) { --accent-delay: 580ms; }
+  .showcase-sweep .shot-stage .shot-accent:last-child { --accent-delay: 910ms; }
+  .product-shot:has(.shot-stage[data-scene-playing])::before {
+    animation: showcase-light 1500ms var(--ease-settle);
+  }
+  .showcase-sweep .product-shot { --light-sweep: -14px; }
+}
+
+@keyframes feature-lift {
+  0%, 100% { opacity: 0; transform: none; }
+  34%, 63% { opacity: 1; transform: translate(var(--lift-x, 0px), var(--lift-y, -4px)); }
+}
+@keyframes showcase-light {
+  0%, 100% { opacity: 1; transform: none; }
+  36% { opacity: .62; transform: translateX(var(--light-sweep, 14px)); }
+}

@@ -1,0 +1,35 @@
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font: var(--type-body)/1.6 var(--font-sans);
+}
+
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { font-weight: 650; line-height: 1.1; }
+h1 { font-size: var(--type-hero); letter-spacing: -.068em; }
+h2 { font-size: var(--type-section); letter-spacing: -.05em; text-wrap: balance; }
+h3 { font-size: var(--type-subtitle); letter-spacing: -.03em; }
+p { color: var(--muted); }
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+.shell { width: var(--page); margin-inline: auto; }
+.section { padding-block: var(--section-gap); }
+.section-heading { display: grid; justify-items: start; gap: var(--space-2); }
+.section-heading p { max-width: 49ch; }
+main[id], section[id] { scroll-margin-block-start: var(--space-3); }
+
+.skip-link {
+  position: fixed;
+  z-index: 4;
+  inset: .75rem auto auto var(--gutter);
+  padding: .5rem .75rem;
+  transform: translateY(-200%);
+  background: var(--canvas);
+}
+.skip-link:focus { transform: none; }
