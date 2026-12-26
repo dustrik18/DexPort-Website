@@ -257,7 +257,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(6rem, 24%);
   align-items: center;
   gap: var(--editorial-gap);
-  padding-block: clamp(2.5rem, 6vw, 6rem);
+  padding-block: clamp(3.5rem, 10vw, 10rem) clamp(1.5rem, 2vw, 2rem);
 }
 .closing h2 { font-size: clamp(2.15rem, 4.9vw, 5rem); letter-spacing: -.072em; }
 .closing-copy { display: grid; justify-items: start; gap: var(--space-4); }
