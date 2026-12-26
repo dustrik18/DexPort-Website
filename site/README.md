@@ -45,7 +45,7 @@ See [SCREENSHOTS.md](../SCREENSHOTS.md) for edits, replacement, focal regions an
 
 ## Production security
 
-See [DEPLOYMENT.md](../DEPLOYMENT.md) for GitHub and Cloudflare Pages setup, release checks and rollback.
+See [DEPLOYMENT.md](../DEPLOYMENT.md) for GitHub and Vercel setup, release checks and rollback.
 
 ### Release prerequisites
 
@@ -85,6 +85,6 @@ Both screenshots use the same one-shot 950 ms viewport entrance after decoding. 
 
 Use [SCREENSHOTS.md](../SCREENSHOTS.md) to configure future showcases and normalized focal regions.
 
-The hero entrance begins after the wordmark decodes on each fresh load. The overlapping sequence runs for 1.93 seconds and keeps the Explore the app link available. Three short speed trails meet the authentic logo as its directional mask opens. A single highlight follows the left curve on desktop. Both showcases wait for their lazy-loaded screenshots to decode before observing them for a reveal. Reduced motion, unavailable screenshots, and unsupported reveal APIs retain a static presentation.
+The hero entrance begins after the wordmark decodes on each fresh load. The overlapping sequence runs for 1.93 seconds and keeps the Download DexPort button available. Three short speed trails meet the authentic logo as its directional mask opens. A single highlight follows the left curve on desktop. Both showcases wait for their lazy-loaded screenshots to decode before observing them for a reveal. Reduced motion, unavailable screenshots, and unsupported reveal APIs retain a static presentation.
 
 During browsing, each heading group, decoded screenshot, workflow step, FAQ question and closing group has its own viewport trigger. A reveal starts at 12% visibility and settles on exit. Each reveal can replay in either direction after it fully exits the viewport. Native disclosures still respond to direct interaction after their first entrance.

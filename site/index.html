@@ -46,7 +46,7 @@
             <h1 id="hero-title">Your content, <span>on autopilot!</span></h1>
             <p>Prepare, schedule and upload YouTube Shorts in one desktop app.</p>
             <div class="hero-actions">
-              <a class="button explore-cta" href="#showcase"><span>Explore the app</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10h12m-5-5 5 5-5 5"/></svg></a>
+              <button type="button" class="button explore-cta" data-open-download><span>Download DexPort</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3.5v10m-4.5-4.5L10 13.5l4.5-4.5M4 16.5h12"/></svg></button>
             </div>
           </div>
           <a class="hero-scroll" href="#showcase" aria-label="Scroll to the Overview">
@@ -132,12 +132,84 @@
         <div class="shell closing-inner">
           <div class="closing-copy" data-motion-scene>
             <h2 id="closing-title">Your next upload<br> starts here.</h2>
-            <a class="button explore-cta" href="#showcase"><span>Explore the app</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10h12m-5-5 5 5-5 5"/></svg></a>
+            <div class="hero-actions">
+              <button type="button" class="button explore-cta" data-open-download><span>Download DexPort</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3.5v10m-4.5-4.5L10 13.5l4.5-4.5M4 16.5h12"/></svg></button>
+            </div>
           </div>
           <img class="closing-mark" data-motion-scene src="./src/media/icon-128.png" width="128" height="128" alt="" loading="lazy">
           <p class="closing-motto" data-motion-scene>Your content, on autopilot!</p>
+          <nav class="closing-links" aria-label="Legal and support links">
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+            <a href="/license">License</a>
+            <a href="/support">Support</a>
+            <a href="/releases">Releases</a>
+            <a href="/security">Security</a>
+            <span class="closing-links-note">DexPort · Independent developer · Pre-release</span>
+          </nav>
         </div>
       </section>
     </main>
+
+    <dialog id="dxp-download-modal" class="dxp-dl-dialog" aria-labelledby="dxp-dl-heading">
+      <div class="dxp-dl-card">
+        <div class="dxp-dl-head">
+          <div class="dxp-dl-brand">
+            <img src="./src/media/icon-64.png" width="28" height="28" alt="">
+            <span>DexPort</span>
+          </div>
+          <button type="button" class="dxp-dl-close" data-close-download aria-label="Close download dialog">×</button>
+        </div>
+        <h2 id="dxp-dl-heading" class="dxp-dl-title">Ready for autopilot?</h2>
+        <dl class="dxp-dl-meta-grid" aria-label="Release details">
+          <div class="dxp-dl-meta-cell"><dt>Version</dt><dd>Pending release</dd></div>
+          <div class="dxp-dl-meta-cell"><dt>Download size</dt><dd>Pending build</dd></div>
+          <div class="dxp-dl-meta-cell"><dt>Built for</dt><dd>Windows x64</dd></div>
+        </dl>
+        <p id="dxp-dl-platform-note" class="dxp-dl-warn" hidden>DexPort currently targets Windows x64 only. macOS, Linux, ARM64, and 32-bit Windows are not supported initially.</p>
+        <div class="dxp-dl-actions">
+          <button type="button" class="button explore-cta dxp-dl-btn-win" disabled aria-disabled="true">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M0 2.3 6.5 1.4v6.2H0V2.3Zm7.3-1L16 0v7.6H7.3V1.3ZM0 8.4h6.5v6.2L0 13.7V8.4Zm7.3 0H16V16l-8.7-1.2V8.4Z"/></svg>
+            <span>Download for Windows</span>
+          </button>
+          <p class="dxp-dl-status">Public downloads remain disabled until approval. Current private candidates are <strong>unsigned</strong>.</p>
+        </div>
+        <div class="dxp-dl-acc-list">
+          <details class="dxp-dl-acc">
+            <summary>System requirements</summary>
+            <div class="dxp-dl-acc-body">
+              <span>Windows 11 x64 primary; Windows 10 22H2 x64 best-effort. 8 GB RAM target (16 GB recommended). Hardware testing pending.</span>
+              <a href="/releases#requirements">Full requirements</a>
+            </div>
+          </details>
+          <details class="dxp-dl-acc">
+            <summary>Release notes</summary>
+            <div class="dxp-dl-acc-body">
+              <span>No public stable release has been published yet. Pre-release candidates remain private.</span>
+              <a href="/releases">View releases &amp; known issues</a>
+            </div>
+          </details>
+          <details class="dxp-dl-acc">
+            <summary>Security &amp; verification</summary>
+            <div class="dxp-dl-acc-body">
+              <span>Private candidates are currently unsigned (SmartScreen warning expected). Always verify SHA-256 checksums before running an approved installer.</span>
+              <a href="/security">Verify download &amp; disclosure</a>
+            </div>
+          </details>
+          <details class="dxp-dl-acc">
+            <summary>Additional information</summary>
+            <div class="dxp-dl-acc-body">
+              <span>Free proprietary software · No ads or paywalls · Support: dexport.support@gmail.com</span>
+              <div class="dxp-dl-acc-links">
+                <a href="/privacy">Privacy</a>
+                <a href="/terms">Terms</a>
+                <a href="/license">Licenses</a>
+                <a href="/support">Support</a>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </dialog>
   </body>
 </html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Security &amp; Verification — DexPort</title>
+    <meta name="theme-color" content="#0b0b0d">
+    <link rel="icon" type="image/png" sizes="32x32" href="./src/media/icon-32.png">
+    <link rel="stylesheet" href="./src/styles/main.css">
+  </head>
+  <body>
+    <main class="doc-page">
+      <a class="doc-back" href="/">← Back to DexPort</a>
+      <header class="doc-header">
+        <span class="doc-badge">Unsigned private beta · No public download</span>
+        <h1>Security &amp; Verification</h1>
+        <p>Verify every approved DexPort installer before running it. Private security contact: <a href="mailto:dexport.support@gmail.com">dexport.support@gmail.com</a>.</p>
+      </header>
+      <section class="doc-card">
+        <h2>SHA-256 Checksum Verification</h2>
+        <p>Once an official public release is published, compare the downloaded installer against the published SHA-256 hash using PowerShell:</p>
+        <pre class="doc-code">Get-FileHash .\DexPort-Setup-v&lt;version&gt;-win-x64.exe -Algorithm SHA256</pre>
+        <p>Checksums and code signatures reduce tampering risk but do not guarantee absolute safety. Never disable Windows Defender or bypass SmartScreen warnings automatically.</p>
+      </section>
+      <section class="doc-card">
+        <h2>Signing &amp; Update Status</h2>
+        <p>Current development candidates are <strong>unsigned</strong>. Public release signing status will be disclosed clearly before V1.0.0. Automatic update downloads remain disabled until authenticated release manifests are hosted.</p>
+      </section>
+      <section class="doc-card">
+        <h2>Responsible Vulnerability Disclosure</h2>
+        <p>Do not post security vulnerabilities, credential exposure, or data-loss risks in public issues. Report privately to <a href="mailto:dexport.support@gmail.com">dexport.support@gmail.com</a> with subject <code>[SECURITY]</code> and steps to reproduce.</p>
+      </section>
+      <nav class="doc-nav" aria-label="Supporting pages">
+        <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/license">License</a><a href="/support">Support</a><a href="/releases">Releases</a><a href="/security">Security</a>
+      </nav>
+    </main>
+  </body>
+</html>
