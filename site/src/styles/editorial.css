@@ -293,10 +293,20 @@
 
 @media (max-width: 47.99rem) {
   .hero-composition { padding-block: 4.25rem; }
+  .hero-actions .button,
+  .closing-copy .button { max-width: 100%; }
   .showcase-inner { width: 100%; }
   .showcase-right .showcase-heading { justify-items: start; text-align: left; }
   .workflow-composition { grid-template-columns: 1fr; }
   .workflow-list li { column-gap: var(--space-3); }
+  #workflow + .faq,
+  .faq {
+    padding-block: clamp(2.5rem, 8vw, 3.5rem) clamp(3rem, 8vw, 4rem);
+  }
+  .faq.split-grid { row-gap: var(--space-4); }
+  #faq-title { line-height: 1.15; letter-spacing: -.04em; }
+  .faq summary { padding-block: .875rem; text-align: left; }
+  .faq details p { padding: 0 0 var(--space-4) 0; line-height: 1.65; }
 }
 
 @media (max-width: 48rem) {
@@ -313,4 +323,10 @@
   .closing-copy { justify-items: center; }
   .closing h2 { max-inline-size: 20ch; text-wrap: balance; }
   .closing h2 br { display: none; }
+}
+
+@media (max-width: 47.99rem) {
+  .closing h2 { line-height: 1.12; }
+  .closing h2 br { display: initial; }
+  .closing-copy { gap: var(--space-3); }
 }
