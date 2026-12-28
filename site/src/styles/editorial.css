@@ -246,9 +246,20 @@
 .workflow-connector .rail-horizontal { display: none; }
 .workflow-connector .rail-vertical { display: initial; }
 
-.faq { padding-block: clamp(2.5rem, 5vw, 4rem) clamp(2.25rem, 4vw, 3.25rem); }
+.faq { padding-block: clamp(2rem, 4vw, 3rem) clamp(1.75rem, 3vw, 2.5rem); }
 #workflow + .faq { padding-block-start: 0; }
-.closing { background: radial-gradient(ellipse 74% 32% at 65% 107%, #631e2a, transparent), linear-gradient(var(--canvas), #080809 72%); border: 0; }
+.faq summary {
+  font-size: clamp(1.125rem, 1.45vw, 1.375rem);
+  line-height: 1.35;
+  letter-spacing: -.018em;
+  padding-block: 1rem;
+}
+.faq details p {
+  font-size: clamp(.95rem, 1vw, 1.02rem);
+  line-height: 1.65;
+  padding: 0 var(--space-4) var(--space-4) 0;
+}
+.closing { background: radial-gradient(ellipse 74% 38% at 65% 108%, #631e2a, transparent); border: 0; }
 .closing-motto { grid-column: 1 / -1; font-size: var(--type-label); letter-spacing: .02em; color: var(--muted); }
 .closing-inner {
   position: relative;
@@ -256,9 +267,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(6rem, 24%);
   align-items: center;
-  row-gap: clamp(1.5rem, 3vw, 2.5rem);
+  row-gap: clamp(1.5rem, 2.5vw, 2.25rem);
   column-gap: var(--editorial-gap);
-  padding-block: clamp(2.75rem, 5.5vw, 4.5rem) clamp(1.5rem, 2vw, 2rem);
+  padding-block: clamp(2.25rem, 4vw, 3.25rem) clamp(1.5rem, 2vw, 2rem);
 }
 .closing h2 { font-size: clamp(2.15rem, 4.9vw, 5rem); letter-spacing: -.072em; }
 .closing-copy { display: grid; justify-items: start; gap: var(--space-4); }
@@ -302,11 +313,11 @@
   .workflow-list li { column-gap: var(--space-3); }
   #workflow + .faq,
   .faq {
-    padding-block: clamp(2.5rem, 8vw, 3.5rem) clamp(3rem, 8vw, 4rem);
+    padding-block: clamp(2rem, 6vw, 2.75rem) clamp(1.75rem, 5vw, 2.25rem);
   }
   .faq.split-grid { row-gap: var(--space-4); }
   #faq-title { line-height: 1.15; letter-spacing: -.04em; }
-  .faq summary { padding-block: .875rem; text-align: left; }
+  .faq summary { padding-block: .95rem; text-align: left; }
   .faq details p { padding: 0 0 var(--space-4) 0; line-height: 1.65; }
 }
 

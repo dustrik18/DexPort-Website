@@ -4,7 +4,7 @@
 .inside-dexport {
   position: relative;
   isolation: isolate;
-  padding-block: clamp(2.75rem, 5.5vw, 4.75rem) clamp(3rem, 6vw, 5rem);
+  padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(3rem, 6vw, 5rem);
   overflow-x: clip;
 }
 
@@ -14,19 +14,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    linear-gradient(90deg, transparent, rgb(255 255 255 / 9%), transparent) top / min(92%, 78rem) 1px no-repeat,
-    radial-gradient(ellipse min(66vw, 50rem) 20rem at 50% 0%, rgb(138 22 38 / 18%), transparent 74%);
-}
-
-.inside-intro {
-  display: grid;
-  justify-items: center;
-  gap: .65rem;
-  max-width: 46rem;
-  margin-inline: auto;
-  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
-  text-align: center;
+  background: radial-gradient(ellipse min(64vw, 48rem) 16rem at 50% 12%, rgb(138 22 38 / 12%), transparent 72%);
 }
 
 .inside-eyebrow {
@@ -35,20 +23,6 @@
   font-weight: 650;
   letter-spacing: .14em;
   text-transform: uppercase;
-}
-
-.inside-intro h2 {
-  font-size: clamp(2rem, 4.4vw, 3.75rem);
-  line-height: 1.05;
-  letter-spacing: -.056em;
-  text-wrap: balance;
-}
-
-.inside-intro-copy {
-  max-width: 46ch;
-  font-size: clamp(.95rem, 1.15vw, 1.0625rem);
-  line-height: 1.58;
-  color: var(--muted);
 }
 
 .inside-features {
@@ -250,9 +224,6 @@ dialog.dxp-lightbox[open] {
 
 /* Lightweight, reduced-motion-safe scroll reveal */
 @media (prefers-reduced-motion: no-preference) {
-  .inside-intro[data-scene-playing] {
-    animation: inside-fade-up 560ms var(--ease-settle) both;
-  }
   .inside-feature-head[data-scene-playing] {
     animation: inside-fade-up 520ms var(--ease-settle) both;
   }
@@ -273,19 +244,7 @@ dialog.dxp-lightbox[open] {
 
 @media (max-width: 47.99rem) {
   .inside-dexport {
-    padding-block: clamp(2.75rem, 9vw, 3.75rem) clamp(2.5rem, 8vw, 3.5rem);
-  }
-
-  .inside-intro {
-    justify-items: start;
-    text-align: left;
-    margin-bottom: clamp(2.25rem, 7vw, 3rem);
-  }
-
-  .inside-intro h2 {
-    font-size: clamp(1.85rem, 7.5vw, 2.5rem);
-    line-height: 1.1;
-    letter-spacing: -.045em;
+    padding-block: clamp(1.75rem, 6vw, 2.5rem) clamp(2.5rem, 8vw, 3.5rem);
   }
 
   .inside-features {
@@ -324,9 +283,7 @@ dialog.dxp-lightbox[open] {
 
 /* Minimal editorial audience & system requirements strip (zero card soup) */
 .specs-strip {
-  padding-block: clamp(2.5rem, 5vw, 4rem);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  padding-block: clamp(2rem, 4.5vw, 3.25rem);
   display: grid;
   gap: clamp(1.5rem, 3vw, 2.25rem);
 }
@@ -396,7 +353,7 @@ dialog.dxp-lightbox[open] {
 
 @media (max-width: 47.99rem) {
   .specs-strip {
-    padding-block: clamp(2.25rem, 7vw, 3rem);
+    padding-block: clamp(1.75rem, 6vw, 2.5rem);
   }
   .specs-grid {
     grid-template-columns: 1fr;
