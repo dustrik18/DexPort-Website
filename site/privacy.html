@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
-    <title>Privacy Policy (Pending Publication) — DexPort</title>
+    <title>Privacy Policy — DexPort</title>
+    <meta name="description" content="DexPort Privacy Policy covering local-first storage, Google OAuth and YouTube API data, Gemini API processing, diagnostics, retention, and user controls.">
     <meta name="theme-color" content="#0b0b0d">
     <link rel="icon" type="image/png" sizes="32x32" href="./src/media/icon-32.png">
     <link rel="stylesheet" href="./src/styles/main.css">
@@ -13,15 +14,72 @@
     <main class="doc-page">
       <a class="doc-back" href="/">← Back to DexPort</a>
       <header class="doc-header">
-        <span class="doc-badge">Pending publication · Not yet released</span>
+        <span class="doc-badge">Version 1.3 · Contact: dexport.support@gmail.com</span>
         <h1>Privacy Policy</h1>
-        <p>The final DexPort Privacy Policy is pending legal review and publication clearance prior to public release.</p>
+        <p>DexPort is an independently developed Windows desktop application for preparing, scheduling, and uploading YouTube Shorts. This policy explains what data DexPort accesses, stores, and transmits based on the application's actual implementation.</p>
       </header>
+
       <section class="doc-card">
-        <h2>Status</h2>
-        <p>Draft legal text is intentionally withheld from this pre-release site until final review is complete. No public DexPort installer download is currently available.</p>
-        <p>For questions prior to publication, contact <a href="mailto:dexport.support@gmail.com">dexport.support@gmail.com</a>.</p>
+        <h2>1. Local-First Architecture</h2>
+        <p>DexPort stores your video queue, schedules, upload history, preferences, and application logs locally on your Windows PC. DexPort does not operate developer-run cloud servers or databases to store your videos, credentials, or personal data, and does not include analytics, advertising trackers, or automatic crash reporting.</p>
+        <p>When you explicitly authorize external integrations, DexPort transmits selected content directly from your PC to <strong>YouTube</strong> (for uploads and scheduling you approve) or to <strong>Google's Gemini API</strong> (when you opt into AI metadata generation). Your original video files remain on your computer and are never automatically deleted by DexPort.</p>
       </section>
+
+      <section class="doc-card">
+        <h2>2. Data DexPort Accesses &amp; Stores Locally</h2>
+        <ul>
+          <li><strong>User-provided data:</strong> Manual titles, descriptions, creator/game tags, preferred release times, and configured media folder paths (stored in local SQLite).</li>
+          <li><strong>Operational records:</strong> Queue states, schedules, activity events, and local application logs.</li>
+          <li><strong>Duplicate-prevention hashes:</strong> Locally computed SHA-256 fingerprints of imported video files, stored separately from API-derived data.</li>
+          <li><strong>Google/YouTube API-derived data:</strong> Authorized channel name, ID, cached avatar, remote upload/publishing status, sync timestamps, and remote schedule errors.</li>
+          <li><strong>Credentials &amp; tokens:</strong> Stored under <code>%LOCALAPPDATA%\DexPort\credentials\</code>. Fresh installations protect OAuth tokens and keys using Windows Data Protection API (DPAPI, Win32 <code>CryptProtectData</code> / <code>CryptUnprotectData</code>), scoped to your Windows user account.</li>
+        </ul>
+      </section>
+
+      <section class="doc-card">
+        <h2>3. Google Account &amp; YouTube API Services</h2>
+        <p>DexPort connects to YouTube API Services only after you authorize your Google account through your local browser. By using YouTube API features, you also agree to the <a href="https://www.youtube.com/t/terms" rel="noopener noreferrer">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
+        <ul>
+          <li><code>https://www.googleapis.com/auth/youtube.upload</code> — Upload approved video files to your authorized channel.</li>
+          <li><code>https://www.googleapis.com/auth/youtube.readonly</code> — Retrieve your authorized channel name, ID, and upload status.</li>
+          <li><code>https://www.googleapis.com/auth/youtube.force-ssl</code> — Update and reschedule already-uploaded videos when you authorize remote rescheduling.</li>
+        </ul>
+        <p><strong>Google API Services User Data Policy &amp; Limited Use:</strong> DexPort's use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. DexPort accesses Google user data exclusively to perform publishing, scheduling, and status-verification actions you request inside the app, does not use it for advertising, and does not sell or transfer it to unrelated third parties.</p>
+        <p><strong>Disconnection &amp; revocation:</strong> Disconnecting YouTube inside DexPort stops local uploads and removes local credentials, but does not delete published videos or cancel releases already scheduled on YouTube's servers. You can revoke DexPort's Google account access at any time at <a href="https://security.google.com/settings/security/permissions" rel="noopener noreferrer">Google Account Security Permissions</a>.</p>
+      </section>
+
+      <section class="doc-card">
+        <h2>4. Google Gemini API (Optional, Bring-Your-Own Key)</h2>
+        <p>AI metadata generation is optional and requires your own Gemini API key plus explicit consent. Manual metadata editing remains available without AI.</p>
+        <ul>
+          <li><strong>What is transmitted:</strong> When you request metadata generation, DexPort uploads the selected video file (visual frames and audio) via the Gemini Files API alongside your prompt context, then requests deletion of the temporary remote file after analysis completes.</li>
+          <li><strong>Third-party retention &amp; tiers:</strong> Processing is governed by the <a href="https://ai.google.dev/gemini-api/terms" rel="noopener noreferrer">Gemini API Additional Terms</a>. Google automatically deletes Files API uploads after 48 hours if cleanup fails. Unpaid and paid Gemini API tiers differ regarding human review, model improvement, and safety-monitoring retention.</li>
+          <li><strong>Withdrawing consent:</strong> Withdrawing consent in <em>Settings → Storage &amp; Data → Privacy &amp; Data</em> immediately blocks future Gemini requests from DexPort, but cannot recall data already sent to Google.</li>
+        </ul>
+      </section>
+
+      <section class="doc-card">
+        <h2>5. Diagnostics, Logs &amp; Support Email</h2>
+        <p>Diagnostic reports under <em>Settings → Diagnostics</em> are generated only when you request them and are redacted locally before saving as JSON to remove OAuth tokens, Gemini API keys, personal emails, unredacted paths, videos, thumbnails, and private metadata. Nothing is transmitted automatically.</p>
+        <p>Reports or emails you voluntarily send to <a href="mailto:dexport.support@gmail.com">dexport.support@gmail.com</a> are used only to troubleshoot your request. Because support uses Gmail, mail processing is also subject to Google's mail infrastructure policies.</p>
+      </section>
+
+      <section class="doc-card">
+        <h2>6. Retention, Deletion &amp; Uninstallation</h2>
+        <ul>
+          <li><strong>YouTube API-derived data:</strong> Consistent with YouTube API Services Developer Policies, DexPort runs automatic retention checks at startup and every 6 hours while running to delete stored API-derived data within 7 calendar days after confirmed user revocation, and refreshes or deletes cached API data within 30 calendar days. Because DexPort runs locally with no developer-hosted servers, checks cannot run while your PC is off or the app is closed; overdue checks run on the next launch.</li>
+          <li><strong>Local data controls:</strong> Inside <em>Settings → Storage &amp; Data → Privacy &amp; Data</em>, you can clear terminal upload history, clear logs, disconnect YouTube, remove your Gemini key, or perform a local reset. Suggested provisional defaults (off until enabled) are 30 days for logs/errors and 90 days for terminal local history (subject to YouTube's stricter 30-day rule for API-derived fields).</li>
+          <li><strong>Uninstallation:</strong> Uninstalling DexPort removes application files and eligible app data by default (with an option to keep local data). Original videos and personal media folders are never deleted.</li>
+        </ul>
+      </section>
+
+      <section class="doc-card">
+        <h2>7. Security Limitations, Eligibility &amp; Updates</h2>
+        <p>Windows DPAPI protects stored credentials at rest against other Windows user accounts, but no local software can guarantee absolute immunity against malware or compromise of the signed-in OS account. DexPort is intended for users aged <strong>18 years or older</strong> (including for Gemini API eligibility).</p>
+        <p>India's Digital Personal Data Protection (DPDP) Act, 2023 follows a phased commencement schedule; applicable obligations will be updated as provisions take effect. Material changes to this policy trigger an in-app notice and renewed consent where required.</p>
+        <p><strong>Contact &amp; privacy enquiries:</strong> <a href="mailto:dexport.support@gmail.com">dexport.support@gmail.com</a></p>
+      </section>
+
       <nav class="doc-nav" aria-label="Supporting pages">
         <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/license">License</a><a href="/support">Support</a><a href="/releases">Releases</a><a href="/security">Security</a>
       </nav>

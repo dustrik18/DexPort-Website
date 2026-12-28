@@ -246,7 +246,7 @@
 .workflow-connector .rail-horizontal { display: none; }
 .workflow-connector .rail-vertical { display: initial; }
 
-.faq { padding-block: clamp(3rem, 6vw, 5.5rem); }
+.faq { padding-block: clamp(2.5rem, 5vw, 4rem) clamp(2.25rem, 4vw, 3.25rem); }
 #workflow + .faq { padding-block-start: 0; }
 .closing { background: radial-gradient(ellipse 74% 32% at 65% 107%, #631e2a, transparent), linear-gradient(var(--canvas), #080809 72%); border: 0; }
 .closing-motto { grid-column: 1 / -1; font-size: var(--type-label); letter-spacing: .02em; color: var(--muted); }
@@ -256,8 +256,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(6rem, 24%);
   align-items: center;
-  gap: var(--editorial-gap);
-  padding-block: clamp(3.5rem, 10vw, 10rem) clamp(1.5rem, 2vw, 2rem);
+  row-gap: clamp(1.5rem, 3vw, 2.5rem);
+  column-gap: var(--editorial-gap);
+  padding-block: clamp(2.75rem, 5.5vw, 4.5rem) clamp(1.5rem, 2vw, 2rem);
 }
 .closing h2 { font-size: clamp(2.15rem, 4.9vw, 5rem); letter-spacing: -.072em; }
 .closing-copy { display: grid; justify-items: start; gap: var(--space-4); }

@@ -46,7 +46,7 @@
             <h1 id="hero-title">Your content, <span>on autopilot!</span></h1>
             <p>Prepare, schedule and upload YouTube Shorts in one desktop app.</p>
             <div class="hero-actions">
-              <button type="button" class="button explore-cta" data-open-download><span>Download DexPort</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3.5v10m-4.5-4.5L10 13.5l4.5-4.5M4 16.5h12"/></svg></button>
+              <button type="button" class="button explore-cta" data-open-download><span>Download for Windows</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3.5v10m-4.5-4.5L10 13.5l4.5-4.5M4 16.5h12"/></svg></button>
             </div>
           </div>
           <a class="hero-scroll" href="#showcase" aria-label="Scroll to the Overview">
@@ -55,7 +55,64 @@
         </section>
       </div>
 
-      <div id="showcase" tabindex="-1" class="showcase-list"><!-- dexport-showcases --></div>
+      <div id="showcase" tabindex="-1"></div>
+
+      <section class="inside-dexport" id="inside-dexport" aria-labelledby="inside-title">
+        <div class="shell">
+          <div class="inside-intro" data-motion-scene>
+            <p class="inside-eyebrow">INSIDE DEXPORT</p>
+            <h2 id="inside-title">Everything you need. One workflow.</h2>
+            <p class="inside-intro-copy">DexPort brings YouTube Shorts preparation, approval and publishing together in one desktop workflow. (Dry-run interface previews.)</p>
+          </div>
+
+          <div class="inside-features">
+            <article class="inside-feature inside-feature-primary" aria-labelledby="inside-feature-01-title">
+              <div class="inside-feature-head" data-motion-scene>
+                <p class="inside-feature-meta"><span class="inside-feature-num">01</span> Operations Overview</p>
+                <h3 id="inside-feature-01-title">Your command centre.</h3>
+                <p>See your publishing activity, monitor daily upload capacity and access essential operations from one dashboard.</p>
+              </div>
+              <figure class="inside-media" data-motion-scene>
+                <div class="inside-frame">
+                  <button type="button" class="inside-zoom-btn" data-zoom-trigger aria-label="Enlarge Operations Overview screenshot">
+                    <img src="./src/media/inside-operations-overview.png" width="1917" height="1015" alt="DexPort Operations Overview interface preview in dry-run mode showing daily upload cap, import area, release trends and empty scheduled releases list." loading="eager" decoding="sync">
+                  </button>
+                </div>
+              </figure>
+            </article>
+
+            <article class="inside-feature inside-feature-right" aria-labelledby="inside-feature-02-title">
+              <div class="inside-feature-head" data-motion-scene>
+                <p class="inside-feature-meta"><span class="inside-feature-num">02</span> Upload Queue &amp; Metadata</p>
+                <h3 id="inside-feature-02-title">Every clip, organised.</h3>
+                <p>Manage incoming clips, review prepared metadata, filter your queue and control what gets approved for upload.</p>
+              </div>
+              <figure class="inside-media" data-motion-scene>
+                <div class="inside-frame">
+                  <button type="button" class="inside-zoom-btn" data-zoom-trigger aria-label="Enlarge Upload Queue screenshot">
+                    <img src="./src/media/inside-upload-queue.png" width="1917" height="1016" alt="DexPort Upload Queue and Metadata interface preview in dry-run mode showing queue status counters, filter controls and empty queue state." loading="eager" decoding="sync">
+                  </button>
+                </div>
+              </figure>
+            </article>
+
+            <article class="inside-feature" aria-labelledby="inside-feature-03-title">
+              <div class="inside-feature-head" data-motion-scene>
+                <p class="inside-feature-meta"><span class="inside-feature-num">03</span> Publishing Planner</p>
+                <h3 id="inside-feature-03-title">Publishing, planned.</h3>
+                <p>Visualise your publishing calendar and organise your upcoming releases with a dedicated scheduling interface.</p>
+              </div>
+              <figure class="inside-media" data-motion-scene>
+                <div class="inside-frame">
+                  <button type="button" class="inside-zoom-btn" data-zoom-trigger aria-label="Enlarge Publishing Planner screenshot">
+                    <img src="./src/media/inside-publishing-planner.png" width="1917" height="1020" alt="DexPort Publishing Planner interface preview showing weekly calendar slots, view switcher and open scheduling availability." loading="eager" decoding="sync">
+                  </button>
+                </div>
+              </figure>
+            </article>
+          </div>
+        </div>
+      </section>
 
       <section class="section" id="workflow" aria-labelledby="workflow-title">
         <div class="shell workflow-composition">
@@ -110,6 +167,19 @@
         </div>
       </section>
 
+      <section class="shell specs-strip" id="requirements-strip" aria-labelledby="specs-title">
+        <div class="specs-head" data-motion-scene>
+          <p class="inside-eyebrow">Built for Windows</p>
+          <h2 id="specs-title">Designed for creators who publish Shorts.</h2>
+        </div>
+        <dl class="specs-grid" data-motion-scene>
+          <div><dt>System</dt><dd>Windows 11 x64 primary · Windows 10 22H2 x64 best-effort</dd></div>
+          <div><dt>Memory</dt><dd>8 GB RAM target · 16 GB recommended</dd></div>
+          <div><dt>Graphics</dt><dd>Integrated Intel / AMD graphics target</dd></div>
+          <div><dt>Storage</dt><dd>~1 GB minimum · 2 GB recommended</dd></div>
+        </dl>
+      </section>
+
       <section class="section shell split-grid faq" id="faq" aria-labelledby="faq-title">
         <div class="section-heading"><h2 id="faq-title" data-motion-scene>Frequently asked questions</h2></div>
         <div class="faq-list">
@@ -133,7 +203,7 @@
           <div class="closing-copy" data-motion-scene>
             <h2 id="closing-title">Your next upload<br> starts here.</h2>
             <div class="hero-actions">
-              <button type="button" class="button explore-cta" data-open-download><span>Download DexPort</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3.5v10m-4.5-4.5L10 13.5l4.5-4.5M4 16.5h12"/></svg></button>
+              <button type="button" class="button explore-cta" data-open-download><span>Download for Windows</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3.5v10m-4.5-4.5L10 13.5l4.5-4.5M4 16.5h12"/></svg></button>
             </div>
           </div>
           <img class="closing-mark" data-motion-scene src="./src/media/icon-128.png" width="128" height="128" alt="" loading="lazy">
@@ -209,6 +279,13 @@
             </div>
           </details>
         </div>
+      </div>
+    </dialog>
+
+    <dialog id="dxp-lightbox" class="dxp-lightbox" aria-label="Enlarged screenshot viewer">
+      <div class="dxp-lightbox-inner">
+        <button type="button" class="dxp-lightbox-close" data-lightbox-close aria-label="Close screenshot viewer">×</button>
+        <img id="dxp-lightbox-img" alt="">
       </div>
     </dialog>
   </body>
